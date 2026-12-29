@@ -412,6 +412,26 @@ footer h2 em,.email{color:var(--solid)}footer p{color:var(--sub)}.foot{border-co
 <meta name="theme-color" content="#102744">
 
 
+<style>
+#cards article.card{width:100%}
+.card{position:relative;isolation:isolate;container-type:inline-size}
+@container(max-width:268px){.card>.repo-link{position:static;padding-left:0}.card .more{min-height:34px}}
+.case-link{display:flex;flex-direction:column;align-items:flex-start;flex:1;width:100%;text-align:left}
+.card .more{display:flex;align-items:center;min-height:58px;padding:14px 0 0}
+.repo-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:.91rem;font-weight:700;color:var(--accent);white-space:nowrap;line-height:1.4}
+.repo-link:hover,.repo-link:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.card>.repo-link{position:absolute;bottom:0;right:0;z-index:1;padding-left:5px}
+.card:has(.repo-link:hover) .more{text-decoration:none}
+.project-row{display:flex;align-items:center;border-top:1px solid var(--edge);gap:20px}
+#list .project-row button{border:0;flex:1;min-width:0}
+#list .project-row small{text-align:right}
+#inside h2:has(+.repo-link){margin-bottom:2px}
+#inside .repo-link{font-size:1rem;white-space:normal}
+#inside .repo-link svg{flex-shrink:0}
+@media(max-width:950px){.project-row{gap:10px}#list .project-row button{flex-direction:column;align-items:start;gap:3px}#list .project-row small{text-align:left}}
+@media(max-width:530px){.project-row .repo-link,.card .repo-link{font-size:.83rem;gap:4px}#list .project-row button{padding-left:0}#list .project-row small{font-size:.82rem}}
+@media(max-width:345px){.card>.repo-link{position:static;padding:0}.card .more{min-height:35px}.project-row{flex-wrap:wrap;gap:0}#list .project-row button{flex-basis:100%;padding-bottom:0}}
+</style>
 </head>
 <body id="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -421,11 +441,11 @@ footer h2 em,.email{color:var(--solid)}footer p{color:var(--sub)}.foot{border-co
 <symbol id="star" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M20 0Q22 18 40 20Q22 22 20 40Q18 22 0 20Q18 18 20 0Z"/></symbol>
 <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 </defs></svg>
-<a href="#work" class="skip">Skip to work</a>
+<a href="#work" class="skip">Skip to projects</a>
 <header>
 <div class="wrap bar">
 <a href="#home" aria-label="Neha Ganeshe home" class="brand">N<em>G</em><svg class="ico"><use href="#star"/></svg></a>
-<nav id="menu"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
+<nav id="menu"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
 <div class="right">
 <div class="palette" role="group" aria-label="Color theme">
 <button data-theme-choice="navy" aria-pressed="true" aria-label="Navy and cream" title="Navy and cream"><svg class="ico" viewBox="0 0 24 24"><path d="M20.7 14.2A9.1 9.1 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/><path d="M17 3v6M14 6h6"/></svg></button>
@@ -446,7 +466,7 @@ footer h2 em,.email{color:var(--solid)}footer p{color:var(--sub)}.foot{border-co
 <button data-role="data" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20v-6m5 6V9m5 11V4m5 16V7" stroke-width="2.6"/></svg>Data Analyst</button>
 </div>
 <p class="bio" aria-live="polite"></p>
-<div class="actions"><a href="#work" class="button primary">Explore my work</a><button class="button outline" data-resume><svg class="ico"><use href="#paper"/></svg>Résumé</button></div>
+<div class="actions"><a href="#work" class="button primary">Explore my projects</a><button class="button outline" data-resume><svg class="ico"><use href="#paper"/></svg>Résumé</button></div>
 </div>
 <aside class="fieldbook" aria-label="Interactive work sample">
 <div class="sheet">
@@ -498,8 +518,8 @@ footer h2 em,.email{color:var(--solid)}footer p{color:var(--sub)}.foot{border-co
 </div>
 </section>
 <section id="work" class="wrap section">
-<div class="section-head"><h2>Selected <em>work</em></h2>
-<div class="filters" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="false">All work</button><button data-filter="product" aria-pressed="false">Product</button><button data-filter="data" aria-pressed="false">Data</button><button data-filter="ai" aria-pressed="false">AI</button></div></div>
+<div class="section-head"><h2>Selected <em>projects</em></h2>
+<div class="filters" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="false">All projects</button><button data-filter="product" aria-pressed="false">Product</button><button data-filter="data" aria-pressed="false">Data</button><button data-filter="ai" aria-pressed="false">AI</button></div></div>
 <span class="sr-only" id="result" role="status"></span>
 <div id="cards"></div>
 <details class="archive"><summary><span>More projects <small id="n"></small></span></summary><label class="search"><svg class="ico" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" autocomplete="off" aria-label="Search more projects by name, topic or tool" placeholder="Search by project, topic or tool"></label><div id="list"></div></details>
@@ -562,37 +582,37 @@ project('tradeshock','TradeShock AI','product data ai','Wayfair hackathon · Pro
 ['From a policy change to a decision','Our team built a workflow with six agents to interpret policy, identify exposed products, estimate costs, review open orders, suggest responses and track follow-up work.'],
 ['Where I used AI','I integrated language models to parse policy text and draft supplier negotiations. We kept tariff calculations in a rules-based engine so the same inputs produce the same costs. I built before-and-after comparisons and configurable Jira ticket creation.'],
 ['Try a simplified example','A product costs $60 before duty, with $10 in other costs and a $100 selling price. Move the tariff rate to see how much margin is left.']
-],[],'trade'),
+],[['Repository','https://github.com/shivamsinghlive/tradeshock-AI']],'trade'),
 project('neurotrail','NeuroTrail','product data ai','Keytos Hack · Health track','Our team turned brain-health habits into daily quests. Finishing a quest lights up a region on a 3D brain.','Python · FastAPI · scikit-learn · 3D CNNs · Three.js · Ollama',[
 ['A daily habit loop','We designed short games, daily missions and a one-minute speech check. The prototype weights points by the strength of the evidence behind each habit. A local AI coach runs on the user’s computer.'],
 ['Evaluating the model','We used public datasets and included a fairness audit. For an optional MRI feature, our ensemble estimated brain age with a mean absolute error of 5.15 years on 436 OASIS scans. The prototype displays an uncertainty range.']
-],[['View source code','https://github.com/Varsh1009/Keytos-healthcare']],'neuro'),
+],[['Repository','https://github.com/Varsh1009/Keytos-healthcare']],'neuro'),
 project('medguard','MedGuard','data ai','Data quality · Responsible AI','I found a 73/27 demographic split in a synthetic diabetes cohort while assessing its suitability for training AI models.','Python · Data validation · AI governance',[
 ['What I checked','I examined synthetic cardiac and diabetes datasets for missing values, duplicate records and potential identifiers. I documented de-identification checks alongside the demographic split.'],
 ['Why it matters','An overall score can hide different performance across groups. I documented representation as a limitation for teams evaluating whether to use these data for training.']
-],[['View source code','https://github.com/shivamsinghlive/the_medguard']],'guard'),
+],[['Repository','https://github.com/shivamsinghlive/the_medguard']],'guard'),
 project('glitch','Glitch','data product','Healthcare · Predictive analytics','I studied gaps in menopause care and helped evaluate a model for predicting hot flashes.','Python · Logistic regression · Cross-validation',[
 ['Research','I reviewed 25+ sources on symptom prevalence and treatment access to identify gaps in menopause support.'],
 ['Evaluation','I contributed to a logistic regression model that achieved a 0.735 area under the ROC curve in repeated cross-validation. That measures how well the model ranks risk in the study data.']
-]),
+],[['Repository','https://github.com/rohinimachavolu/Glitch']]),
 project('pin-finder','Pinterest Pin Finder','product','Product case study','I designed a faster way for people to find a Pin they had already saved.','Product strategy · Prototyping · Go-to-market planning',[
 ['Finding that one Pin','I mapped where people lose time looking for saved content, scoped a minimum viable feature, and built visual prototypes for a simulated launch pitch. I proposed adoption metrics for evaluating the concept.']
-],[['Read case study',github+'Pinterest-Case-Study/blob/main/Pinterest-Case-Study-FINDING-THAT-ONE-PIN.pdf'],['Repository',github+'Pinterest-Case-Study']]),
+],[['Read case study',github+'Pinterest-Case-Study/blob/main/Pinterest-Case-Study-FINDING-THAT-ONE-PIN.pdf'],['Repository',github+'Pinterest-Case-Study']],'pin'),
 project('tariffs','Global Agricultural Tariff Analysis','data','Statistical modeling','I studied WTO tariff data across more than 100 economies to compare trade policy by region and product category.','Python · Seaborn · Matplotlib · Bayesian modeling',[
 ['Approach','I fit a Poisson generalized linear model and used Bayesian modeling to explore tariff patterns. I also tested regional and category differences with t-tests and chi-squared tests, then visualized the comparisons.']
 ],[['Open notebook',github+'Global-Agricultural-Tariff-Analysis/blob/main/FINALPROJECT_GROUP15.ipynb'],['Repository',github+'Global-Agricultural-Tariff-Analysis']]),
 project('medassist','MedAssist AI','data ai','Healthcare · Information retrieval','I built data workflows for a search tool that helps people find research on rare diseases across biomedical sources.','Snowflake · Retrieval-augmented generation · Knowledge graphs',[
 ['Connecting the evidence','I structured material from multiple sources in Snowflake and combined semantic search with a knowledge graph. The prototype links symptoms to related conditions and retrieves relevant passages to support further reading.']
-]),
+],[['Repository','https://github.com/akshtalati/MedAssist.AI']]),
 project('funds','Investment Fund Management System','data','Financial analytics','I led development of an investment tracker for mutual funds, hedge funds and bonds.','SQL · Entity relationship modeling · Power BI',[
 ['From requirements to dashboard','I defined user workflows and product requirements, designed the entity relationship diagram and physical schema, and built SQL pipelines for creating, reading, updating and deleting records. I brought the results into a Power BI dashboard.']
-],[['Slides and diagrams',github+'DMDD_Project']]),
+],[['Repository','https://github.com/sujay-sn/IFMS_backend'],['Frontend','https://github.com/sujay-sn/IFMS_frontend'],['Slides and diagrams',github+'DMDD_Project']]),
 project('klarna','Klarna Risk Assessment','product','Fintech case study','I developed a framework for evaluating the risks of adopting a third-party AI product.','Risk governance · ADKAR · Business analysis',[
 ['Making a recommendation','I mapped operational dependencies, governance needs and regulatory considerations. Using the ADKAR change model, I assessed implementation readiness and presented mitigation options alongside the expected benefits.']
 ],[['Read presentation',github+'Risk-Assessment-Framework-for-Klarna/blob/main/Klarna%20-%20PPT.pdf'],['Repository',github+'Risk-Assessment-Framework-for-Klarna']]),
 project('msl','MSL Training Platform','product ai','AI hackathon','Our chatbot lets medical science liaisons practice conversations with simulated physicians.','Hugging Face · Whisper · Speech recognition',[
 ['Designing rehearsal','I used a language model to generate questions about topics such as data quality and therapy costs for different physician personas. I added speech recognition so participants could practice responding aloud.']
-]),
+],[['Repository','https://github.com/Varsh1009/dnate-question-bot-backend']]),
 project('shein','SHEIN UI/UX Redesign','product','E-commerce concept','I redesigned product discovery to reduce the effort of comparing items and assembling outfits.','Figma · User journeys · Interaction design',[
 ['Three changes','Quick View keeps shoppers in the results while they compare items. Shop the Look groups pieces into outfits. A proposed shopping assistant helps narrow a broad search. These are prototype features.']
 ]),
@@ -611,7 +631,25 @@ project('covid','COVID Growth Study','data','Data visualization','I built intera
 project('auto','Automobile Price Prediction','data ai','Machine learning','I modeled how mileage, engine size and horsepower relate to vehicle prices.','Python · scikit-learn · Linear regression',[
 ['Validation','I trained a linear regression model on historical data and used mean absolute error and root mean squared error to evaluate prediction errors and identify the strongest price drivers.']
 ])];
-const featured={all:['jio','linedata','tradeshock'],product:['jio','tradeshock','neurotrail'],data:['linedata','medguard','tradeshock'],ai:['neurotrail','tradeshock','medguard']};
+const projects=work.filter(w=>!['jio','linedata'].includes(w.id));
+const featured={all:['tradeshock','neurotrail','medguard'],product:['tradeshock','pin-finder','neurotrail'],data:['medguard','tradeshock','neurotrail'],ai:['neurotrail','tradeshock','medguard']};
+portfolioFiles.pin='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" font-family="Arial,sans-serif">
+<rect width="720" height="500" fill="#e3c6b8"/><rect x="98" y="62" width="524" height="386" rx="28" fill="#bc9d90"/><rect x="98" y="54" width="524" height="384" rx="28" fill="#fffaf5"/>
+<text x="133" y="116" font-size="30" font-weight="bold" fill="#202f46">Pin Finder</text>
+<circle cx="566" cy="104" r="18" fill="#b52b3b"/><path d="M559 93h14v20l-7-4-7 4z" fill="#fff"/>
+<rect x="133" y="142" width="452" height="55" rx="27" fill="#eeebe7"/><circle cx="162" cy="166" r="10" fill="none" stroke="#364960" stroke-width="3"/><path d="M170 174l9 9" stroke="#364960" stroke-width="3"/><text x="195" y="177" font-size="20" fill="#364960">Search saved Pins</text>
+<rect x="133" y="217" width="139" height="185" rx="15" fill="#a3bbcc"/><circle cx="215" cy="279" r="35" fill="#ffdfac"/><path d="M133 355l43-54 37 35 28-27 31 29v49q0 15-15 15H148q-15 0-15-15Z" fill="#254564"/>
+<rect x="290" y="217" width="139" height="185" rx="15" fill="#f2dbc1"/><path d="M308 390V305a51 51 0 0 1 103 0v85" fill="#b95d43"/><path d="M329 390V305a30 30 0 0 1 61 0v85" fill="#fce9c9"/>
+<rect x="447" y="217" width="139" height="185" rx="15" fill="#2a4754"/><g fill="#a5c6b5"><path d="M517 374Q457 366 464 298Q517 314 517 374M517 341Q571 337 567 267Q515 283 517 341M516 309Q469 287 486 235Q529 265 516 309"/></g><path d="M517 302V402" stroke="#a5c6b5" stroke-width="4"/></svg>`);
+const githubIcon='<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.17c-3.23.7-3.92-1.38-3.92-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.28 3.4.98.1-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.13-.3-.52-1.48.11-3.08 0 0 .97-.31 3.19 1.19a11 11 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.24 2.78.12 3.08a4.5 4.5 0 0 1 1.18 3.12c0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.06.79 2.15v3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>';
+function githubLink(w,detail=false){
+ const repo=w.links.find(([label])=>label==='Repository');
+ if(!repo)return '';
+ const url=repo[1];
+ const label='GitHub repo';
+ const action='View repository on GitHub';
+ return `<a class="repo-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${detail?action:label} for ${w.title} (opens in a new tab)">${githubIcon}${detail?action:label}<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>`;
+}
 const findWork=id=>work.find(w=>w.id===id);
 const filters=document.querySelectorAll('[data-filter]');
 const archive=$('.archive');
@@ -619,7 +657,7 @@ let role='product',more=[];
 function searchProjects(){
  const term=$('#search').value.toLowerCase().trim();
  const shown=more.filter(w=>[w.title,w.source,w.summary,w.tools,...w.category].join(' ').toLowerCase().includes(term));
- $('#list').innerHTML=shown.map(w=>`<button data-id="${w.id}" aria-haspopup="dialog"><b>${w.title}</b><small>${w.source}</small></button>`).join('')||'<p>No matches. Try another topic or tool.</p>';
+ $('#list').innerHTML=shown.map(w=>`<div class="project-row"><button data-id="${w.id}" aria-haspopup="dialog"><b>${w.title}</b><small>${w.source}</small></button>${githubLink(w)}</div>`).join('')||'<p>No matches. Try another topic or tool.</p>';
  $('#n').textContent='('+shown.length+')';
 }
 $('#search').addEventListener('input',searchProjects);
@@ -627,8 +665,8 @@ function render(mode){
  filters.forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.filter===mode));
  const picked=featured[mode].map(findWork);
  if(mode==='all'&&role==='data')picked.unshift(picked.splice(1,1)[0]);
- const rest=work.filter(w=>!picked.includes(w)&&(mode==='all'||w.category.includes(mode)));
- $('#cards').innerHTML=picked.map(w=>`<button class="card" data-id="${w.id}" aria-haspopup="dialog"><span class="cover"><img src="${portfolioFiles[w.image]}" alt=""></span><small>${w.source}</small><strong>${w.title}</strong><span class="description">${w.summary}</span><span class="more">View case study</span></button>`).join('');
+ const rest=projects.filter(w=>!picked.includes(w)&&(mode==='all'||w.category.includes(mode)));
+ $('#cards').innerHTML=picked.map(w=>`<article class="card"><button class="case-link" data-id="${w.id}" aria-haspopup="dialog"><span class="cover"><img src="${portfolioFiles[w.image]}" alt=""></span><small>${w.source}</small><strong>${w.title}</strong><span class="description">${w.summary}</span><span class="more">View case study</span></button>${githubLink(w)}</article>`).join('');
  more=rest;$('#search').value='';searchProjects();
  archive.open=false;
  $('#result').textContent='Showing '+(picked.length+rest.length)+' projects';
@@ -701,8 +739,9 @@ const choice=(title,filename)=>`<a class="choice" download="Neha-Ganeshe-${filen
 function openWork(id,initialStep=0){
  const resume=id==='resume',w=findWork(id);
  if(!resume&&!w)return;
+ const resources=w?w.links.filter(([label])=>label!=='Repository'):[];
  inside.innerHTML=resume?`<h2 id="dialog-title">Choose a résumé</h2><p>Download the version that fits your role.</p>${role==='data'?choice('Data Analyst','Analytics')+choice('Product Manager','Product'):choice('Product Manager','Product')+choice('Data Analyst','Analytics')}`:
- `<span class="eyebrow">${w.source}</span><h2 id="dialog-title">${w.title}</h2><p class="tagline">${w.summary}</p>`+(['jio','linedata'].includes(id)?interactiveStory(w,initialStep):w.sections.map(([h,p])=>`<h3>${h}</h3><p>${p}</p>`).join(''))+(id==='tradeshock'?brief:'')+`<p class="tools">${w.tools}</p>`+(w.links.length?`<div class="actions">${w.links.map(([title,url],i)=>`<a href="${url}" target="_blank" rel="noopener" class="button ${i?'outline':'primary'}">${title}</a>`).join('')}</div>`:'');
+ `<span class="eyebrow">${w.source}</span><h2 id="dialog-title">${w.title}</h2>${githubLink(w,true)}<p class="tagline">${w.summary}</p>`+(['jio','linedata'].includes(id)?interactiveStory(w,initialStep):w.sections.map(([h,p])=>`<h3>${h}</h3><p>${p}</p>`).join(''))+(id==='tradeshock'?brief:'')+`<p class="tools">${w.tools}</p>`+(resources.length?`<div class="actions">${resources.map(([title,url],i)=>`<a href="${url}" target="_blank" rel="noopener" class="button ${i?'outline':'primary'}">${title}</a>`).join('')}</div>`:'');
  if(id==='tradeshock'){
   const update=()=>{const rate=Number($('#rate').value),duty=60*rate/100;
   $('#pct').value=rate+'%';$('#duty').textContent='$'+duty.toFixed(2);$('#cost').textContent='$'+(70+duty).toFixed(2);$('#margin').textContent=(30-duty).toFixed(1)+'%';};
@@ -710,7 +749,7 @@ function openWork(id,initialStep=0){
  }
  if(!resume){
   const shown=Array.from(document.querySelectorAll('#cards [data-id], #list [data-id]'),b=>b.dataset.id);
-  const next=findWork(shown[(shown.indexOf(id)+1)%shown.length]);
+  const next=shown.length>1&&shown.includes(id)&&findWork(shown[(shown.indexOf(id)+1)%shown.length]);
   if(next)inside.insertAdjacentHTML('beforeend',`<button class="next" data-next="${next.id}"><small>Next project</small>${next.title}</button>`);
  }
  if(!dialog.open)dialog.showModal();
